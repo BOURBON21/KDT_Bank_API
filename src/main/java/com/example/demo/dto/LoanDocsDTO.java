@@ -1,16 +1,16 @@
 package com.example.demo.dto;
 
 import lombok.*;
+
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class LoanDocsDTO {
-    private int docId;
-    private int applicationId;
+    private Integer docId;
+    private Integer applicationId;
     private String filePath;
     private String fileName;
     private String fileType;

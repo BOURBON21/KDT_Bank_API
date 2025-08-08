@@ -29,21 +29,29 @@ public class Customer {
     @Column(nullable = false, length = 20)
     private String phone;
 
-    @Column(name = "resident_number", nullable = false, unique = true, length = 14)
+    @Column(nullable = false, unique = true, length = 14)
     private String residentNumber;
 
     @Column(columnDefinition = "TEXT")
     private String address;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "ENUM('ACTIVE', 'INACTIVE', 'SUSPENDED') DEFAULT 'ACTIVE'")
+    @Builder.Default
     private CustomerStatus status = CustomerStatus.ACTIVE;
 
-    @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdAt;
-
-    @Column(name = "updated_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
     private LocalDateTime updatedAt;
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
     public enum CustomerStatus {
         ACTIVE, INACTIVE, SUSPENDED

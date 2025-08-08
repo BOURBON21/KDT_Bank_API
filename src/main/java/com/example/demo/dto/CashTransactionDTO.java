@@ -1,17 +1,17 @@
 package com.example.demo.dto;
 
 import lombok.*;
+
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class CashTransactionDTO {
-    private int transactionId;
-    private int accountNumber;
-    private String transactionType;
+    private Integer transactionId;
+    private Integer accountNumber;
+    private String transactionType; // "입금", "출금", "이체"
     private Double amount;
     private Double balanceAfterTransaction;
     private String note;

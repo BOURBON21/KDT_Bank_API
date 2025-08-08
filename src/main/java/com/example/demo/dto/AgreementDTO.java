@@ -1,22 +1,19 @@
 package com.example.demo.dto;
 
 import lombok.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
+import java.time.LocalDate;
+
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class AgreementDTO {
-    private int agreementId;
-    private int customerId;
+    private Integer agreementId;
+    private Integer customerId;
     private String productName;
     private LocalDate agreementDate;
     private LocalDate expirationDate;
     private String status;
     private String note;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 }

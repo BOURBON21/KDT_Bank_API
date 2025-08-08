@@ -2,41 +2,49 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "loan_application")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "loan_application")
 public class LoanApplication {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int applicationId;
+    @Column(name = "application_id")
+    private Integer applicationId;
 
-    @ManyToOne
-    @JoinColumn(name = "customer_id")
-    private Customer customer;
+    @Column(name = "customer_id")
+    private Integer customerId;
 
+    @Column(name = "product_name")
     private String productName;
-    private Double requestedAmount;
+
+    @Column(name = "requested_amount")
+    private BigDecimal requestedAmount;
 
     @Enumerated(EnumType.STRING)
-    private ApplicationStatus status;
+    private Status status;
 
+    @Column(name = "application_date", updatable = false)
     private LocalDateTime applicationDate;
+
+    @Column(name = "approval_date")
     private LocalDateTime approvalDate;
 
-    @ManyToOne
-    @JoinColumn(name = "approved_by")
-    private BankEmployee approvedBy;
+    @Column(name = "approved_by")
+    private Integer approvedBy;
 
+    @Column(name = "rejection_reason")
     private String rejectionReason;
 
-    public enum ApplicationStatus {
+    public enum Status {
         PENDING, APPROVED, REJECTED, CANCELLED
     }
 }

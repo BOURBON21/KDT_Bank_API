@@ -1,16 +1,16 @@
 package com.example.demo.dto;
 
 import lombok.*;
+
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class LoanApplicationDTO {
-    private int applicationId;
-    private int customerId;
+    private Integer applicationId;
+    private Integer customerId;
     private String productName;
     private Double requestedAmount;
     private String status;

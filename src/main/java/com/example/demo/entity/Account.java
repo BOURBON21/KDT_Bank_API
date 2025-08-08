@@ -2,37 +2,44 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "account")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "account")
 public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int accountNumber;
+    private Integer accountNumber;
 
     @ManyToOne
-    @JoinColumn(name = "customer_id")
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String productName;
 
-    private Double amount;
+    @Builder.Default
+    private BigDecimal amount = BigDecimal.ZERO;
 
+    @Column(nullable = false)
     private LocalDate openingDate;
+
     private LocalDate closingDate;
 
     @Enumerated(EnumType.STRING)
-    private AccountStatus status;
+    @Builder.Default
+    private AccountStatus status = AccountStatus.ACTIVE;
 
+    @Column(nullable = false, length = 50)
     private String productType;
 
     private LocalDateTime createdAt;
@@ -40,5 +47,16 @@ public class Account {
 
     public enum AccountStatus {
         ACTIVE, INACTIVE, SUSPENDED, CLOSED
+    }
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 }

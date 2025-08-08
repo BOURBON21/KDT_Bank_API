@@ -2,37 +2,41 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "product")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "product")
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int productId;
+    private Integer productId;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 100)
     private String productName;
 
+    @Column(columnDefinition = "TEXT")
     private String productDetail;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private String category;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private String productCategory;
 
-    private Double maxRate;
-    private Double minRate;
-    private Double limitmoney;
+    private BigDecimal maxRate;
+    private BigDecimal minRate;
+    private BigDecimal limitmoney;
 
     @Enumerated(EnumType.STRING)
+    @Builder.Default
     private ProductStatus status = ProductStatus.ACTIVE;
 
     private LocalDateTime createdAt;
@@ -40,5 +44,16 @@ public class Product {
 
     public enum ProductStatus {
         ACTIVE, INACTIVE
+    }
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 }
